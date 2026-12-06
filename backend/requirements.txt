@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+httpx
+requests
+pyyaml
+python-dotenv
+sqlalchemy
+pymysql
+pydantic
+pytest

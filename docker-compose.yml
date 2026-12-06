@@ -1,0 +1,16 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: apitest-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_change_me
+      MYSQL_DATABASE: api_security
+      MYSQL_USER: apitest
+      MYSQL_PASSWORD: change_me
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+
+volumes:
+  dbdata:

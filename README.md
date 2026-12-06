@@ -1,31 +1,41 @@
-
 # REST API Security Testing Framework
 
+An automated, specification-driven security testing framework for authorised RESTful APIs, with role-based differential testing.
+
+Final Year Project (6CS007 Project and Professionalism).
+
 ## Project Overview
+The framework imports an OpenAPI/Swagger file or Postman collection, logs in as each user role, generates controlled test requests for every endpoint, and reports authentication, authorisation, input-handling and security-configuration weaknesses with evidence.
 
-This project aims to design and implement an automated security testing framework for RESTful APIs.
+## Structure
+| Folder | Purpose |
+| --- | --- |
+| `backend/` | FastAPI backend: parser, auth/roles, generator, modules, engine, analyser, evidence, reports |
+| `target-api/` | Controlled customer API with vulnerable and hardened modes (ground truth) |
+| `frontend/` | React dashboard |
+| `samples/` | Sample OpenAPI / Postman files |
+| `docs/` | Diagrams, design, evaluation results |
 
-The framework will help identify common API security vulnerabilities by automatically testing API endpoints, authentication and authorisation mechanisms.
+## Run the backend (PowerShell)
 
-## Project Objectives
+    cd backend
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    uvicorn app.main:app --reload --port 8000
 
-- Import API specifications using OpenAPI/Swagger.
-- Identify API endpoints and HTTP methods.
-- Test authentication and authorisation.
-- Identify common REST API security vulnerabilities.
-- Compare access permissions between different user roles.
-- Generate security testing reports.
+Docs at http://localhost:8000/docs
 
-## Technologies (Planned)
+## Run the target API (PowerShell)
 
-- Python
-- FastAPI
-- React
-- MySQL
-- OpenAPI/Swagger
-- HTTPX or Requests
-- Git and GitHub
+    cd target-api
+    python -m venv .venv
+    .venv\Scripts\Activate.ps1
+    pip install -r requirements.txt
+    $env:MODE="vulnerable"; uvicorn app.main:app --reload --port 9000
 
-## Project Status
+## Ethics
+Defensive tool only. Targets an allow-list; use only on the bundled test API, practice apps, or systems you are authorised to test.
 
-Currently in the initial research and planning stage.
+## Status
+Iteration 1: walking skeleton.
